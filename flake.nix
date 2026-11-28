@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs = {
-      url = "github:NixOS/nixpkgs/nixos-26.05";
+      url = "github:NixOS/nixpkgs/nixos-26.11";
     };
     flake-utils = {
       url = "github:numtide/flake-utils";
@@ -28,16 +28,11 @@
         inherit (pkgs.lib) optional optionals;
         pkgs = nixpkgs.legacyPackages.${system};
 
-        elixir = pkgs.beam.packages.erlang_29.elixir_1_20;
-        beamPackages = pkgs.beam.packagesWith pkgs.beam.interpreters.erlang_29;
-
-        # rebar3 3.27 fails to compile under OTP 29 (new compiler warnings
-        # are treated as errors in its build). Escripts built with OTP 28
-        # run fine on OTP 29, so borrow them from the erlang_28 package set.
-        rebarOverrides = {
-          rebar = pkgs.beam.packages.erlang_28.rebar;
-          rebar3 = pkgs.beam.packages.erlang_28.rebar3;
-        };
+        beamPackages = pkgs.beam_minimal.packages.erlang_29.overrideScope (
+          final: prev: {
+            elixir = final.elixir_1_20;
+          }
+        );
 
         src = ./.;
         version = "0.0.0";
@@ -48,7 +43,7 @@
           VCS_REF = "${self.shortRev or self.dirtyShortRev or "dirty"}";
         };
 
-        mixFodDeps = (beamPackages.fetchMixDeps.override rebarOverrides) {
+        mixFodDeps = beamPackages.fetchMixDeps {
           TOP_SRC = src;
           pname = "${pname}-mix-deps";
           inherit src version;
@@ -95,12 +90,11 @@
           };
         };
 
-        pkg = (beamPackages.mixRelease.override rebarOverrides) {
+        pkg = beamPackages.mixRelease {
           TOP_SRC = src;
           inherit
             pname
             version
-            elixir
             src
             mixFodDeps
             ;
@@ -143,31 +137,29 @@
                 export IMAGE_DIR="/tmp/images"
                 export UPLOAD_STAGING_DIR="/tmp/staging"
               '';
-              packages =
-                with pkgs;
+              packages = [
+                psql
+                beamPackages.elixir
+                pkgs.elixir-ls
+                pkgs.glibcLocales
+                nodejs
+                pkgs.exiftool
+                pkgs.fbida
+                pkgs.imagemagick
+                pkgs.ffmpeg-headless
+                pkgs.libraw
+                pkgs.prefetch-npm-deps
+                pkgs.osv-scanner
+              ]
+              ++ optional pkgs.stdenv.hostPlatform.isLinux pkgs.inotify-tools
+              ++ optional pkgs.stdenv.hostPlatform.isDarwin pkgs.terminal-notifier
+              ++ optionals pkgs.stdenv.hostPlatform.isDarwin (
+                with pkgs.darwin.apple_sdk.frameworks;
                 [
-                  psql
-                  elixir
-                  elixir-ls
-                  glibcLocales
-                  nodejs
-                  exiftool
-                  fbida
-                  imagemagick
-                  ffmpeg-headless
-                  libraw
-                  pkgs.prefetch-npm-deps
-                  pkgs.osv-scanner
+                  CoreFoundation
+                  CoreServices
                 ]
-                ++ optional stdenv.isLinux inotify-tools
-                ++ optional stdenv.isDarwin terminal-notifier
-                ++ optionals stdenv.isDarwin (
-                  with darwin.apple_sdk.frameworks;
-                  [
-                    CoreFoundation
-                    CoreServices
-                  ]
-                );
+              );
               services.postgres = {
                 enable = true;
                 package = pkgs.postgresql_15.withPackages (ps: [ ps.postgis ]);
