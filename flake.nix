@@ -59,16 +59,33 @@
         # substituted for them here. Every other dependency is fetched from the
         # integrity hashes in package-lock.json, which is why this needs no
         # aggregate hash of its own.
-        # morphdom is a dev dependency of phoenix_live_view that was switched from npm
-        # to a GitHub fork, but import-npm-lock cannot handle GitHub URLs in the lock file.
-        # It's not needed at runtime since morphdom is pre-bundled in phoenix_live_view.
+        #
+        # npm records a linked package's dependencies in package-lock.json. For
+        # phoenix_live_view those include its dev dependencies, such as the
+        # GitHub-hosted morphdom, even though npm never installs them as
+        # top-level packages. importNpmLock then tries to resolve them and
+        # fails on the missing node_modules entry. The linked package is
+        # replaced by mixFodDeps below, so drop its dependency lists instead.
         npmSources = pkgs.importNpmLock {
           npmRoot = ./assets;
+          packageLock =
+            let
+              lock = builtins.fromJSON (builtins.readFile ./assets/package-lock.json);
+              liveView = lock.packages."../deps/phoenix_live_view";
+            in
+            lock
+            // {
+              packages = lock.packages // {
+                "../deps/phoenix_live_view" = builtins.removeAttrs liveView [
+                  "dependencies"
+                  "devDependencies"
+                ];
+              };
+            };
           packageSourceOverrides = {
             "node_modules/phoenix" = "${mixFodDeps}/phoenix";
             "node_modules/phoenix_html" = "${mixFodDeps}/phoenix_html";
             "node_modules/phoenix_live_view" = "${mixFodDeps}/phoenix_live_view";
-            "node_modules/morphdom" = pkgs.emptyFile;
           };
         };
 
