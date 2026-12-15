@@ -47,7 +47,7 @@
           TOP_SRC = src;
           pname = "${pname}-mix-deps";
           inherit src version;
-          hash = "sha256-JtMKA11GESylI9Vt8elpF0D0uHHrbVH35dCMNT+kKgQ=";
+          hash = "sha256-nRq1OZqE+BYo+7amSJowcm+xWqg7ez9nlNz4HeYzb7c=";
           # hash = pkgs.lib.fakeHash;
         };
 
