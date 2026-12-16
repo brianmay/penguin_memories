@@ -64,7 +64,7 @@ defmodule PenguinMemories.MixProject do
       {:paginator, "~> 1.2.0"},
       {:csv, "~> 3.2"},
       {:md, "~> 0.15.0"},
-      {:mogrify, "~> 0.9.3"},
+      {:mogrify, "~> 0.10.0"},
       {:thumbnex, "~> 0.6.0"},
       {:temp, "~> 0.4"},
       {:libcluster, "~> 3.3"},
