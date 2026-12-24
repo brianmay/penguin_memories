@@ -44,7 +44,7 @@ defmodule PenguinMemoriesWeb.Endpoint do
   plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint]
 
   plug Plug.Parsers,
-    parsers: [:urlencoded, :multipart, :json],
+    parsers: [:urlencoded, {:multipart, file_length: 250_000_000}, :json],
     pass: ["*/*"],
     json_decoder: Phoenix.json_library(),
     # Allow large RAW files (CR2/CR3 can be 30–80 MB). LiveView uploads
