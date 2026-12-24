@@ -1,0 +1,21 @@
+name: Copilot Setup Steps
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Set up Elixir and Erlang
+        uses: erlef/setup-elixir@v1.24
+        with:
+          elixir-version: '1.20.2'
+          otp-version: '29.0.1'
