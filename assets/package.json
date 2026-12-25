@@ -21,7 +21,7 @@
     "glob": "15.0.14",
     "mini-css-extract-plugin": "^2.9.4",
     "nprogress": "^0.2.0",
-    "sass": "^1.93.2",
+    "sass": "^2.3.0",
     "sass-loader": "^17.0.0",
     "webpack": "5.114.4",
     "webpack-cli": "^8.0.0"
