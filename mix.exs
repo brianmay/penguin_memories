@@ -65,7 +65,7 @@ defmodule PenguinMemories.MixProject do
       {:csv, "~> 3.2"},
       {:md, "~> 0.15.0"},
       {:mogrify, "~> 0.10.0"},
-      {:thumbnex, "~> 0.6.0"},
+      {:thumbnex, "~> 0.7.0"},
       {:temp, "~> 0.4"},
       {:libcluster, "~> 3.3"},
       {:dialyxir, "~> 1.4.0", only: [:dev, :test], runtime: false},
