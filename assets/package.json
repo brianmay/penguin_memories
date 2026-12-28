@@ -17,7 +17,7 @@
     "bootstrap": "^5.3.8",
     "esbuild": "^0.28.2",
     "esbuild-sass-plugin": "^3.7.0",
-    "sass": "^1.93.2"
+    "sass": "^2.3.0"
   },
   "engines": {
     "node": ">=20.19.0"
