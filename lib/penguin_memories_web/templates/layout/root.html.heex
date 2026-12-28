@@ -7,12 +7,12 @@
     <title>{if assigns[:page_title], do: @page_title, else: "Penguin Memories"}</title>
     {csrf_meta_tag()}
     <link rel="icon" type="image/svg+xml" href={Routes.static_path(@conn, "/ui/favicon.svg")} />
-    <link phx-track-static rel="stylesheet" href={Routes.static_path(@conn, "/css/app.css")} />
+    <link phx-track-static rel="stylesheet" href={Routes.static_path(@conn, "/assets/app.css")} />
     <script
       defer
       phx-track-static
       type="text/javascript"
-      src={Routes.static_path(@conn, "/js/app.js")}
+      src={Routes.static_path(@conn, "/assets/app.js")}
     >
     </script>
   </head>

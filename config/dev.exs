@@ -8,19 +8,16 @@ config :penguin_memories, PenguinMemories.Repo, show_sensitive_data_on_connectio
 #
 # The watchers configuration can be used to run external
 # watchers to your application. For example, we use it
-# with webpack to recompile .js and .css sources.
+# with esbuild to recompile .js and .css sources.
 config :penguin_memories, PenguinMemoriesWeb.Endpoint,
   debug_errors: true,
   code_reloader: true,
   check_origin: false,
   watchers: [
     node: [
-      "node_modules/webpack/bin/webpack.js",
-      "--mode",
-      "development",
-      "--watch",
-      "--watch-options-stdin",
-      cd: Path.expand("../assets", __DIR__)
+      "scripts/build.js",
+      cd: Path.expand("../assets", __DIR__),
+      env: %{"NODE_ENV" => "development"}
     ]
   ]
 

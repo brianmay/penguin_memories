@@ -1,15 +1,13 @@
-// We need to import the CSS so that webpack will load it.
-// The MiniCssExtractPlugin is used to separate it out into
-// its own CSS file.
+// Import the CSS so esbuild will bundle it. esbuild extracts
+// imported CSS into its own app.css output file.
 import "../css/app.scss";
-
-// Import Leaflet map library
 
 // Import Leaflet map library
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
-// Fix for webpack marker icons
+// Leaflet's default icon URLs break once image assets are bundled and
+// renamed; point them at the bundled copies instead.
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
 import markerIcon from 'leaflet/dist/images/marker-icon.png';
 import markerShadow from 'leaflet/dist/images/marker-shadow.png';
@@ -21,9 +19,9 @@ L.Icon.Default.mergeOptions({
     shadowUrl: markerShadow,
 });
 
-// webpack automatically bundles all modules in your
-// entry points. Those entry points can be configured
-// in "webpack.config.js".
+// esbuild automatically bundles all modules in your
+// entry points. The entry point is configured
+// in "scripts/build.js".
 //
 // Import deps with the dep name or local files with a relative path, for example:
 //

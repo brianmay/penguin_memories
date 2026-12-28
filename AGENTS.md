@@ -64,13 +64,14 @@ The build will fail on any warning. CI enforces `mix format --check-formatted`,
 
 ```bash
 cd assets && npm install         # install JS dependencies
-cd assets && npm run deploy      # production build (webpack)
+cd assets && npm run deploy      # production build (esbuild)
 cd assets && npm run watch       # dev watch (usually run automatically by Phoenix)
 ```
 
-Stack: Webpack 5, Bootstrap 5, SCSS. Assets are in `assets/`; compiled output
-goes to `priv/static/`. The `assets/` directory is excluded from Prettier
-(see `.prettierignore`).
+Stack: esbuild, Bootstrap 5, SCSS (via `esbuild-sass-plugin`). Assets are in
+`assets/`; the build script is `assets/scripts/build.js` and compiled output
+goes to `priv/static/assets/`. The `assets/` directory is excluded from
+Prettier (see `.prettierignore`).
 
 ---
 

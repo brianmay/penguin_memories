@@ -122,7 +122,11 @@
           postBuild = ''
             ln -sf ${mixFodDeps}/deps deps
             ln -sf ${nodePackages}/node_modules assets/node_modules
-            export PATH="${nodePackages}/bin:$PATH"
+            # node on PATH for "npm run deploy": the deploy script calls
+            # "node scripts/build.js", which resolves node through PATH.
+            # The .bin shims are patched to absolute store paths by
+            # buildNodeModules, but a bare "node" lookup is not.
+            export PATH="${nodePackages}/bin:${nodejs}/bin:$PATH"
             ${nodejs}/bin/npm run deploy --prefix ./assets
 
             # for external task you need a workaround for the no deps check flag
